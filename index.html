@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="table1">
+ <center>       
+<h1>Student Form</h1>
+
+<form>
+    <table border="1">
+        <tr>
+            <td>Name</td> <td> <input id="name1" type="text" placeholder="Your Name"></td>
+            </tr>
+            <tr>
+            <td>Age</td> <td> <input id="age1" type="number" placeholder="Your Age"></td>
+            </tr>
+             <tr>
+            <td>Gender</td> <td> <input type="radio" name="gender" id="male1">male
+             <input type="radio" name="gender" id="female1">female</td>
+            </tr>
+             <tr>
+            <td>course</td> 
+            <td>
+                <select>
+                     <option id="js">javascript</option>
+                    <option id="py">python</option>
+                    <option id="ja">java</option>
+            </select>
+        </td>
+            </tr>
+              <tr>
+            <td>Email</td> <td> <input type="email" placeholder="Your email" id="em"></td>
+            </tr> 
+            <tr>
+               <button id="sbtn" onclick="formed(event)">Save</button>
+            </tr>
+            
+    </table>
+
+
+    <table border="1" id="table2">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Course</th>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+        <tr>
+            <th id="name2"></th>
+            <th id="age2"></th>
+            <th id="gender"></th>
+            <th id="course"></th>
+            <th id="email"></th>
+            <th id="delete"><button id="delicon" onclick="del()">Delete</button></th>
+        </tr>
+
+        
+
+        
+    <button  id="btn" onclick="sub()">Submit</button>
+
+    </table>
+
+</form>
+</div>
+</center>
+
+
+
+<script>
+
+    var typedname=document.getElementById("name1")
+    var savedname=document.getElementById("name2")
+    var typedage=document.getElementById("age1")
+    var savedage=document.getElementById("age2")
+    var maleradio=document.getElementById("male1") 
+    var femaleradio=document.getElementById("female1") 
+     var savedgender=document.getElementById("gender")
+     var jsoption=document.getElementById("js")
+     var pyoption=document.getElementById("py")
+     var jaoption=document.getElementById("ja")
+     var savedcourse=document.getElementById("course")
+     var typedemail=document.getElementById("em")
+     var savedemail=document.getElementById("email")
+    function formed(event)
+    {
+        event.preventDefault();
+    savedname.textContent=typedname.value
+    savedage.textContent=typedage.value
+        if(maleradio.checked){
+            savedgender.textContent="male"
+        }
+            else if(femaleradio.checked){
+                savedgender.textContent="female"
+            }
+
+            if(jsoption.selected){
+                savedcourse.textContent="Javascript"
+            }
+            else if(pyoption.selected){
+                savedcourse.textContent="Python"
+            }
+            else if(jaoption.selected){
+                savedcourse.textContent="Java"
+            }
+
+            savedemail.textContent=typedemail.value
+            
+
+            name1.remove()
+            age1.remove()
+           maleradio.checked = false;
+            femaleradio.checked = false;
+            jsoption.selected = false;
+            pyoption.selected=false;
+            jaoption.selected=false;
+            typedemail.remove()
+            
+        }
+
+        function sub()
+        {
+            alert("successfully registered")
+        }
+
+        function del()
+        {
+            event.remove()
+        }
+    
+</script>
+</body>
